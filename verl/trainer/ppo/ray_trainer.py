@@ -527,7 +527,7 @@ class RayPPOTrainer:
         sample_scores = []
         sample_turns = []
         sample_uids = []
-
+        
         for test_data in self.val_dataloader:
             test_batch = DataProto.from_single_dict(test_data)
 
@@ -1026,6 +1026,7 @@ class RayPPOTrainer:
                         if self.config.global_profiler.profile_continuous_steps
                         else curr_step_profile
                     )
+
                 batch: DataProto = DataProto.from_single_dict(batch_dict)
 
                 # add uid to batch

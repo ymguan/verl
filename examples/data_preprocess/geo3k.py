@@ -28,7 +28,7 @@ if __name__ == "__main__":
     parser.add_argument("--hdfs_dir", default=None)
     parser.add_argument("--local_dataset_path", default=None, help="The local path to the raw dataset, if it exists.")
     parser.add_argument(
-        "--local_save_dir", default="~/data/geo3k", help="The save directory for the preprocessed dataset."
+        "--local_save_dir", default="/local_nvme/guanyiming/project/rl-0.6.0/verl/examples/data_preprocess/data/geo3k", help="The save directory for the preprocessed dataset."
     )
 
     args = parser.parse_args()
@@ -61,7 +61,8 @@ if __name__ == "__main__":
             prompt = problem + " " + instruction_following
             answer = example.pop("answer")
             images = example.pop("images")
-
+            print("images: ", type(images))
+            print("images: ", images)
             data = {
                 "data_source": data_source,
                 "prompt": [
@@ -84,8 +85,8 @@ if __name__ == "__main__":
 
         return process_fn
 
-    train_dataset = train_dataset.map(function=make_map_fn("train"), with_indices=True, num_proc=8)
-    test_dataset = test_dataset.map(function=make_map_fn("test"), with_indices=True, num_proc=8)
+    train_dataset = train_dataset.map(function=make_map_fn("train"), with_indices=True, num_proc=1)
+    test_dataset = test_dataset.map(function=make_map_fn("test"), with_indices=True, num_proc=1)
 
     hdfs_dir = args.hdfs_dir
     local_save_dir = args.local_dir

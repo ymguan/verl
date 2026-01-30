@@ -52,6 +52,7 @@ def run_ppo(config) -> None:
                 model paths, and training hyperparameters.
     """
     # Check if Ray is not initialized
+    print("config:", config)
     if not ray.is_initialized():
         # Initialize Ray with a local cluster configuration
         # Set environment variables in the runtime environment to control tokenizer parallelism,
